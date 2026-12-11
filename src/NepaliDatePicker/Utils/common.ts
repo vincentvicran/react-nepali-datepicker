@@ -153,6 +153,11 @@ export const getNumberOfDaysInBSMonth = (yearMonth: { year: number; month: numbe
     validateBsYear(year)
     validateBsMonth(month)
 
+    const overriddenMonthDays = CalenderData.bsMonthDaysOverrides[year]
+    if (overriddenMonthDays) {
+        return overriddenMonthDays[month - 1]
+    }
+
     let yearCount = 0
     const totalYears = year + 1 - CalenderData.minBSYear
     const bsMonthData: number[] = CalenderData.bsMonthCalculatedData[month - 1]

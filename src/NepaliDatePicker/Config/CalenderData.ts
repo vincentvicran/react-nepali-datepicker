@@ -51,6 +51,15 @@ export const bsMonthMaxDays = [
     [30, 31],
 ]
 
+/**
+ * Number of days in each month (Baisakh..Chaitra) for years where `bsMonthCalculatedData`
+ * does not match the published calendar (Nepal Panchanga Nirnayak Samiti).
+ */
+export const bsMonthDaysOverrides: { [year: number]: number[] } = {
+    2082: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
+    2083: [31, 31, 32, 31, 31, 31, 30, 29, 30, 29, 30, 30],
+}
+
 export const bsMonthCalculatedData = [
     [0, 1, 1, 22, 1, 3, 1, 1, 1, 3, 1, 22, 1, 3, 1, 3, 1, 22, 1, 3, 1, 19, 1, 3, 1, 1, 3, 1, 2, 2, 1, 3, 1],
     [
